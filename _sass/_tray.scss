@@ -576,11 +576,15 @@ img.well {
 .way-body {
   grid-area: body;
 }
-@media (min-width: 1024px) {
+// side by side, every box matches the tallest (like the life-stage strip)
+@media (min-width: 768px) {
   .ways-in {
     grid-template-columns: 1fr 1fr;
+    grid-auto-rows: 1fr;
     max-width: none;
-    align-items: start;
+  }
+  .way {
+    align-content: start;
   }
 }
 @media (min-width: 640px) {
