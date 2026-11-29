@@ -1,6 +1,6 @@
 /*******************************************************************************
  * Peace Art Therapy: "Paint Tray" components
- * Enamel tray + rimmed wells (photos) + navy cakes (buttons), lime for the CTA.
+ * Enamel tray + rimmed wells (photos) + navy cakes (buttons), logo gold for the CTA.
  * Light-blue tints mark the five life stages and calm fills; type is navy + ink.
  * Mobile first. Tokens come from :root in _practice.scss.
  ******************************************************************************/
@@ -111,7 +111,7 @@ a {
   background: var(--brand-blue);
   color: #ffffff;
 }
-// the call to action: lime with a navy edge (Start Now only)
+// the call to action: logo gold with a navy edge (Start Now only)
 .cake-cta {
   --cake: var(--brand-cta);
   --cake-ink: var(--pig-ultra);
