@@ -1,10 +1,8 @@
 {%- comment -%}
-  Local override of al_folio_core's header: practice logo, the main navigation
-  (pages with `nav: true`, ordered by `nav_order`) and a persistent primary
-  action. Keeps the core `data-nav-toggle` hook so the mobile menu still works.
+  Local override of al_folio_core's header: practice logo and the main navigation
+  (pages with `nav: true`, ordered by `nav_order`). Keeps the core `data-nav-toggle` hook so the mobile menu still works.
 {%- endcomment -%}
 {%- assign settings = site.data.settings -%}
-{%- assign home = site.data.home -%}
 <header>
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <nav id="navbar" class="navbar navbar-expand-sm {% if site.navbar_fixed %}fixed-top{% else %}sticky-top{% endif %}" aria-label="Main">
@@ -16,7 +14,6 @@
           {{ settings.practice_name }}
         {%- endif -%}
       </a>
-      <a class="cake cake-gamboge nav-cta" href="{{ '/contact/' | relative_url }}">{{ home.cta_label }}</a>
       <button
         class="navbar-toggler collapsed navbar-toggler-main"
         type="button"

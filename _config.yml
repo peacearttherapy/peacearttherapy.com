@@ -507,7 +507,7 @@ third_party_libraries:
     version: "5.5.0"
   google_fonts:
     url:
-      fonts: "/assets/css/fonts.css" # self-hosted Bricolage Grotesque + Atkinson Hyperlegible (no third-party request)
+      fonts: "/assets/css/fonts.css" # self-hosted Figtree + Atkinson Hyperlegible (no third-party request)
   highlightjs:
     integrity:
       css:

@@ -3,7 +3,7 @@ layout: default
 ---
 {%- comment -%}
   Homepage, "Paint Tray" world. All text comes from _data (approved copy).
-  Colour belongs to the five life stages only; everything else is ultramarine and ink.
+  Navy carries type and buttons; logo gold is the call to action (Start Now) only; light-blue tints mark the life stages.
   Photos: set `image`/`image_alt` in _services/*.md and `hero_photos` in
   _data/home.yml; until then each well shows a labelled placeholder.
 {%- endcomment -%}
@@ -11,15 +11,15 @@ layout: default
 {%- assign settings = site.data.settings -%}
 {%- assign contact = site.data.contact -%}
 {%- assign services = site.services | sort: 'order' -%}
-{%- assign pigments = 'gamboge,rose,sap,ultra,sienna' | split: ',' -%}
+{%- assign tints = 'tint-1,tint-2,tint-3,tint-4,tint-5' | split: ',' -%}
 {%- assign tel = settings.phone | remove: '(' | remove: ')' | remove: ' ' | remove: '-' | prepend: '+1' -%}
 <div id="main-content" class="tray-page">
-  {%- comment -%} 1. The promise, the tray of photos, the ruler of life stages {%- endcomment -%}
+  {%- comment -%} 1. The promise and the tray of photos {%- endcomment -%}
   <section class="tray-hero" aria-labelledby="hero-heading">
     <div class="tray-hero-text">
       <h1 id="hero-heading">{{ home.hero_heading }}</h1>
       <p class="tray-actions">
-        <a class="cake cake-ultra cake-lg" href="{{ '/contact/' | relative_url }}">{{ home.cta_label }}</a>
+        <a class="cake cake-cta cake-lg" href="{{ '/contact/' | relative_url }}">{{ home.cta_label }}</a>
         <a class="tray-phone" href="tel:{{ tel }}">{{ settings.phone }}</a>
       </p>
     </div>
@@ -38,15 +38,6 @@ layout: default
         {%- endif -%}
       {%- endfor -%}
     </div>
-    <nav class="pan-ruler" aria-label="{{ home.audiences_heading }}">
-      <ul>
-        {%- for a in site.data.audiences -%}
-          <li>
-            <a class="pan pig-{{ pigments[forloop.index0] }}" href="#{{ a.name | slugify }}">{{ a.name }}</a>
-          </li>
-        {%- endfor -%}
-      </ul>
-    </nav>
   </section>
 
   {%- comment -%}
@@ -78,15 +69,30 @@ layout: default
     </div>
   </section>
 
-  {%- comment -%} 3. Who we work with: five identical pans {%- endcomment -%}
+  {%- comment -%}
+    3. Who we work with: a strip of five boxes, all the same size whatever the
+    word count (grid-auto-rows: 1fr). Each has a small growth icon in a light-blue
+    circle, sprout to full tree, then the stage name and its list.
+  {%- endcomment -%}
   <section class="tray-band" aria-labelledby="audiences-heading">
     <div class="tray-section">
       <h2 id="audiences-heading">{{ home.audiences_heading }}</h2>
-      <ul class="pan-set">
+      <ul class="stage-strip">
         {%- for a in site.data.audiences -%}
-          <li class="pan-card" id="{{ a.name | slugify }}">
-            <h3 class="pan pan-head pig-{{ pigments[forloop.index0] }}">{{ a.name }}</h3>
-            <ul class="pan-list">
+          <li class="stage-card {{ tints[forloop.index0] }}" id="{{ a.name | slugify }}">
+            <span class="stage-icon" aria-hidden="true">
+              <svg viewBox="3 2 18 20.5" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                {%- case forloop.index -%}
+              {%- when 1 -%}<path d="M6 20.5h12M12 20.5v-4.5"/><g fill="currentColor" stroke="none"><path d="M12 16c0-2.5-2-4-4.5-4 0 2.5 2 4 4.5 4zM12 16c0-2.5 2-4 4.5-4 0 2.5-2 4-4.5 4z"/></g>
+              {%- when 2 -%}<path d="M6 20.5h12M12 20.5V8.5"/><g fill="currentColor" stroke="none"><path d="M12 15.8c0-2.1-1.7-3.5-4-3.5 0 2.1 1.7 3.5 4 3.5zM12 12.2c0-2.1 1.7-3.5 4-3.5 0 2.1-1.7 3.5-4 3.5zM12 8.8c-1-1.3-1-2.8 0-4.1 1 1.3 1 2.8 0 4.1z"/></g>
+              {%- when 3 -%}<path d="M6 20.5h12M12 20.5v-6.5"/><g fill="currentColor" stroke="none"><circle cx="12" cy="10.2" r="3.2"/><circle cx="9.5" cy="12.2" r="2.3"/><circle cx="14.5" cy="12.2" r="2.3"/></g>
+              {%- when 4 -%}<path d="M5 20.5h14M12 20.5v-6M12 16.8l-1.8-1.6M12 17.6l1.8-1.6" stroke-width="1.5"/><g fill="currentColor" stroke="none"><circle cx="12" cy="7.6" r="3.6"/><circle cx="8.6" cy="10" r="3"/><circle cx="15.4" cy="10" r="3"/><circle cx="10" cy="12.4" r="2.6"/><circle cx="14" cy="12.4" r="2.6"/></g>
+              {%- when 5 -%}<path d="M4.5 20.5h15M11 20.5c-1.2 0-2.2.3-2.9 1M13 20.5c1.2 0 2.2.3 2.9 1"/><g fill="currentColor" stroke="none"><path d="M10.9 20.6l.4-6.4h1.4l.4 6.4z"/><circle cx="12" cy="8.4" r="3.1"/><circle cx="8.2" cy="9.4" r="2.7"/><circle cx="15.8" cy="9.4" r="2.7"/><circle cx="5.9" cy="11.8" r="2.1"/><circle cx="18.1" cy="11.8" r="2.1"/><circle cx="9.6" cy="12.4" r="2.5"/><circle cx="14.4" cy="12.4" r="2.5"/></g>
+                {%- endcase -%}
+              </svg>
+            </span>
+            <h3>{{ a.name }}</h3>
+            <ul class="stage-list">
               {%- for b in a.bullets -%}
                 <li>{{ b }}</li>
               {%- endfor -%}
@@ -117,7 +123,7 @@ layout: default
       {%- endfor -%}
     </ol>
     <p class="tray-actions band-actions">
-      <a class="cake cake-ultra cake-lg" href="{{ '/contact/' | relative_url }}">{{ home.cta_label }}</a>
+      <a class="cake cake-cta cake-lg" href="{{ '/contact/' | relative_url }}">{{ home.cta_label }}</a>
       <a class="tray-phone" href="tel:{{ tel }}">{{ settings.phone }}</a>
     </p>
   </section>
@@ -132,7 +138,7 @@ layout: default
           <a class="lid-email" href="mailto:{{ settings.email }}">{{ settings.email }}</a>
         </p>
       </div>
-      <a class="cake cake-gamboge cake-lg" href="{{ '/contact/' | relative_url }}">{{ home.cta_label }}</a>
+      <a class="cake cake-cta cake-lg" href="{{ '/contact/' | relative_url }}">{{ home.cta_label }}</a>
     </div>
   </section>
 </div>
