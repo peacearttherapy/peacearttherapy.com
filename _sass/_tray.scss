@@ -483,16 +483,16 @@ img.well {
 .stage-icon {
   display: grid;
   place-items: center;
-  width: 3.5rem;
-  height: 3.5rem;
+  width: 4rem;
+  height: 4rem;
   border-radius: 50%;
   background: var(--pastel, var(--pastel-sky));
   color: var(--pig-ultra);
   margin-bottom: 0.85rem;
 }
 .stage-icon svg {
-  width: 34px;
-  height: 34px;
+  width: 42px;
+  height: 42px;
 }
 .stage-card h3 {
   font-size: 1.3125rem;

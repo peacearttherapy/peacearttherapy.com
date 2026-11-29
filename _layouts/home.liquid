@@ -81,13 +81,13 @@ layout: default
         {%- for a in site.data.audiences -%}
           <li class="stage-card pastel-{{ pastels[forloop.index0] }}" id="{{ a.name | slugify }}">
             <span class="stage-icon" aria-hidden="true">
-              <svg viewBox="3 2 18 20" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+              <svg viewBox="3 2 18 20.5" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" focusable="false">
                 {%- case forloop.index -%}
-              {%- when 1 -%}<path d="M5 19.5h14M12 19.5v-5"/><path d="M12 14.5c0-2.6-2-4.2-4.6-4.2 0 2.6 2 4.2 4.6 4.2zM12 14.5c0-2.6 2-4.2 4.6-4.2 0 2.6-2 4.2-4.6 4.2z"/>
-              {%- when 2 -%}<path d="M5 19.5h14M12 19.5V7"/><path d="M12 15c0-2.2-1.7-3.6-3.9-3.6 0 2.2 1.7 3.6 3.9 3.6zM12 11c0-2.2 1.7-3.6 3.9-3.6 0 2.2-1.7 3.6-3.9 3.6z"/>
-              {%- when 3 -%}<path d="M5 20h14M12 20v-6.5"/><circle cx="12" cy="9" r="4.5"/>
-              {%- when 4 -%}<path d="M5 20.5h14M12 20.5v-6M12 16.5l-2.4-2.2M12 17.5l2.4-2.2"/><path d="M12 14.5c-3.9 0-6.5-2.2-6.5-5.3S8.1 3.5 12 3.5s6.5 2.6 6.5 5.7-2.6 5.3-6.5 5.3z"/>
-              {%- when 5 -%}<path d="M4 20.5h16M10.5 20.5c1-.7 1.5-2.2 1.5-4.5 0 2.3.5 3.8 1.5 4.5M12 16v-2.8"/><path d="M12 13.2c-4.8 0-8.5-2-8.5-5S7.2 3 12 3s8.5 2.2 8.5 5.2-3.7 5-8.5 5z"/>
+              {%- when 1 -%}<path d="M6 20.5h12M12 20.5v-4.5"/><g fill="currentColor" stroke="none"><path d="M12 16c0-2.5-2-4-4.5-4 0 2.5 2 4 4.5 4zM12 16c0-2.5 2-4 4.5-4 0 2.5-2 4-4.5 4z"/></g>
+              {%- when 2 -%}<path d="M6 20.5h12M12 20.5V8.5"/><g fill="currentColor" stroke="none"><path d="M12 15.8c0-2.1-1.7-3.5-4-3.5 0 2.1 1.7 3.5 4 3.5zM12 12.2c0-2.1 1.7-3.5 4-3.5 0 2.1-1.7 3.5-4 3.5zM12 8.8c-1-1.3-1-2.8 0-4.1 1 1.3 1 2.8 0 4.1z"/></g>
+              {%- when 3 -%}<path d="M6 20.5h12M12 20.5v-6.5"/><g fill="currentColor" stroke="none"><circle cx="12" cy="10.2" r="3.2"/><circle cx="9.5" cy="12.2" r="2.3"/><circle cx="14.5" cy="12.2" r="2.3"/></g>
+              {%- when 4 -%}<path d="M5 20.5h14M12 20.5v-6M12 16.8l-1.8-1.6M12 17.6l1.8-1.6" stroke-width="1.5"/><g fill="currentColor" stroke="none"><circle cx="12" cy="7.6" r="3.6"/><circle cx="8.6" cy="10" r="3"/><circle cx="15.4" cy="10" r="3"/><circle cx="10" cy="12.4" r="2.6"/><circle cx="14" cy="12.4" r="2.6"/></g>
+              {%- when 5 -%}<path d="M4.5 20.5h15M11 20.5c-1.2 0-2.2.3-2.9 1M13 20.5c1.2 0 2.2.3 2.9 1"/><g fill="currentColor" stroke="none"><path d="M10.9 20.6l.4-6.4h1.4l.4 6.4z"/><circle cx="12" cy="8.4" r="3.1"/><circle cx="8.2" cy="9.4" r="2.7"/><circle cx="15.8" cy="9.4" r="2.7"/><circle cx="5.9" cy="11.8" r="2.1"/><circle cx="18.1" cy="11.8" r="2.1"/><circle cx="9.6" cy="12.4" r="2.5"/><circle cx="14.4" cy="12.4" r="2.5"/></g>
                 {%- endcase -%}
               </svg>
             </span>
