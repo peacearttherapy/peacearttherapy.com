@@ -3,7 +3,7 @@ layout: default
 ---
 {%- comment -%}
   Homepage, "Paint Tray" world. All text comes from _data (approved copy).
-  Navy carries type and actions; soft pastels mark the life stages and calm fills.
+  Navy carries type and buttons; lime is the call to action (Start Now) only; light-blue tints mark the life stages.
   Photos: set `image`/`image_alt` in _services/*.md and `hero_photos` in
   _data/home.yml; until then each well shows a labelled placeholder.
 {%- endcomment -%}
@@ -11,7 +11,7 @@ layout: default
 {%- assign settings = site.data.settings -%}
 {%- assign contact = site.data.contact -%}
 {%- assign services = site.services | sort: 'order' -%}
-{%- assign pastels = 'butter,blush,sage,sky,peach' | split: ',' -%}
+{%- assign tints = 'tint-1,tint-2,tint-3,tint-4,tint-5' | split: ',' -%}
 {%- assign tel = settings.phone | remove: '(' | remove: ')' | remove: ' ' | remove: '-' | prepend: '+1' -%}
 <div id="main-content" class="tray-page">
   {%- comment -%} 1. The promise and the tray of photos {%- endcomment -%}
@@ -19,7 +19,7 @@ layout: default
     <div class="tray-hero-text">
       <h1 id="hero-heading">{{ home.hero_heading }}</h1>
       <p class="tray-actions">
-        <a class="cake cake-ultra cake-lg" href="{{ '/contact/' | relative_url }}">{{ home.cta_label }}</a>
+        <a class="cake cake-cta cake-lg" href="{{ '/contact/' | relative_url }}">{{ home.cta_label }}</a>
         <a class="tray-phone" href="tel:{{ tel }}">{{ settings.phone }}</a>
       </p>
     </div>
@@ -71,7 +71,7 @@ layout: default
 
   {%- comment -%}
     3. Who we work with: a strip of five boxes, all the same size whatever the
-    word count (grid-auto-rows: 1fr). Each has a small growth icon in a pastel
+    word count (grid-auto-rows: 1fr). Each has a small growth icon in a light-blue
     circle, sprout to full tree, then the stage name and its list.
   {%- endcomment -%}
   <section class="tray-band" aria-labelledby="audiences-heading">
@@ -79,7 +79,7 @@ layout: default
       <h2 id="audiences-heading">{{ home.audiences_heading }}</h2>
       <ul class="stage-strip">
         {%- for a in site.data.audiences -%}
-          <li class="stage-card pastel-{{ pastels[forloop.index0] }}" id="{{ a.name | slugify }}">
+          <li class="stage-card {{ tints[forloop.index0] }}" id="{{ a.name | slugify }}">
             <span class="stage-icon" aria-hidden="true">
               <svg viewBox="3 2 18 20.5" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" focusable="false">
                 {%- case forloop.index -%}
@@ -123,7 +123,7 @@ layout: default
       {%- endfor -%}
     </ol>
     <p class="tray-actions band-actions">
-      <a class="cake cake-ultra cake-lg" href="{{ '/contact/' | relative_url }}">{{ home.cta_label }}</a>
+      <a class="cake cake-cta cake-lg" href="{{ '/contact/' | relative_url }}">{{ home.cta_label }}</a>
       <a class="tray-phone" href="tel:{{ tel }}">{{ settings.phone }}</a>
     </p>
   </section>
@@ -138,7 +138,7 @@ layout: default
           <a class="lid-email" href="mailto:{{ settings.email }}">{{ settings.email }}</a>
         </p>
       </div>
-      <a class="cake cake-ultra cake-lg" href="{{ '/contact/' | relative_url }}">{{ home.cta_label }}</a>
+      <a class="cake cake-cta cake-lg" href="{{ '/contact/' | relative_url }}">{{ home.cta_label }}</a>
     </div>
   </section>
 </div>

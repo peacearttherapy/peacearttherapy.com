@@ -1,7 +1,7 @@
 /*******************************************************************************
  * Peace Art Therapy: "Paint Tray" components
- * Enamel tray + rimmed wells (photos) + navy cakes (buttons).
- * Soft pastels mark the five life stages and calm fills; type is navy + ink.
+ * Enamel tray + rimmed wells (photos) + navy cakes (buttons), lime for the CTA.
+ * Light-blue tints mark the five life stages and calm fills; type is navy + ink.
  * Mobile first. Tokens come from :root in _practice.scss.
  ******************************************************************************/
 
@@ -39,22 +39,22 @@ a {
   }
 }
 
-/* ---------- Pastels: one per life stage ---------- */
+/* ---------- Life-stage tints: palest to fullest light blue ---------- */
 
-.pastel-butter {
-  --pastel: var(--pastel-butter);
+.tint-1 {
+  --tint: var(--tint-1);
 }
-.pastel-blush {
-  --pastel: var(--pastel-blush);
+.tint-2 {
+  --tint: var(--tint-2);
 }
-.pastel-sage {
-  --pastel: var(--pastel-sage);
+.tint-3 {
+  --tint: var(--tint-3);
 }
-.pastel-sky {
-  --pastel: var(--pastel-sky);
+.tint-4 {
+  --tint: var(--tint-4);
 }
-.pastel-peach {
-  --pastel: var(--pastel-peach);
+.tint-5 {
+  --tint: var(--tint-5);
 }
 
 /* ---------- Cakes (buttons): a pressed pan of pigment ---------- */
@@ -108,8 +108,26 @@ a {
     0 1px 2px rgba(29, 34, 48, 0.08);
 }
 .cake-ultra:active {
-  background: var(--pastel-sky);
-  color: var(--pig-ultra);
+  background: var(--brand-blue);
+  color: #ffffff;
+}
+// the call to action: lime with a navy edge (Start Now only)
+.cake-cta {
+  --cake: var(--brand-cta);
+  --cake-ink: var(--pig-ultra);
+  box-shadow:
+    inset 0 0 0 2px var(--pig-ultra),
+    0 1px 2px rgba(19, 36, 65, 0.1);
+}
+.cake-cta:hover,
+.cake-cta:focus-visible {
+  box-shadow:
+    inset 0 0 0 2px var(--pig-ultra),
+    0 6px 14px rgba(19, 36, 65, 0.16);
+}
+.cake-cta:active {
+  background: var(--pig-ultra);
+  color: var(--brand-cta);
 }
 .cake-lg {
   min-height: 56px;
@@ -274,15 +292,15 @@ img.well {
   background-color: var(--pat-well);
   color: var(--pig-ultra);
 }
-// hero wells wait in soft pastel washes
+// hero wells wait in light-blue tints
 .tray-photos .well-placeholder.well-1 {
-  background-color: var(--pastel-butter);
+  background-color: var(--tint-1);
 }
 .tray-photos .well-placeholder.well-2 {
-  background-color: var(--pastel-blush);
+  background-color: var(--tint-2);
 }
 .tray-photos .well-placeholder.well-3 {
-  background-color: var(--pastel-sage);
+  background-color: var(--tint-3);
 }
 .well-mark {
   opacity: 0.7;
@@ -407,7 +425,7 @@ img.well {
   font-family: var(--pat-font-head);
   font-weight: 700;
   font-size: 1.0625rem;
-  color: var(--pig-ultra);
+  color: var(--brand-blue);
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 0.25em;
@@ -486,7 +504,7 @@ img.well {
   width: 4rem;
   height: 4rem;
   border-radius: 50%;
-  background: var(--pastel, var(--pastel-sky));
+  background: var(--tint, var(--tint-3));
   color: var(--pig-ultra);
   margin-bottom: 0.85rem;
 }
@@ -561,7 +579,7 @@ img.well {
   width: 2.5rem;
   height: 2.5rem;
   border-radius: 50%;
-  background: var(--pastel-sky);
+  background: var(--brand-sky);
   color: var(--pig-ultra);
   font-family: var(--pat-font-head);
   font-weight: var(--head-weight);
@@ -600,15 +618,14 @@ img.well {
 /* ---------- The close: the tray's lid ---------- */
 
 .tray-lid {
-  background: var(--pastel-sky-wash);
-  color: var(--pat-text);
-  border-top: 2px solid var(--pat-border);
+  background: var(--pig-ultra);
+  color: #ffffff;
 }
 .tray-lid-inner {
   padding: 3.5rem 0 4rem;
 }
 .tray-lid h2 {
-  color: var(--pig-ultra);
+  color: #ffffff;
   margin-bottom: 1.25rem;
 }
 .lid-lines {
@@ -619,7 +636,7 @@ img.well {
   margin: 0 0 2rem;
 }
 .lid-lines a {
-  color: var(--pig-ultra);
+  color: #ffffff;
   font-family: var(--pat-font-head);
   font-weight: 700;
   min-height: 44px;
@@ -628,8 +645,10 @@ img.well {
   overflow-wrap: anywhere;
 }
 .lid-lines a:hover {
-  color: var(--pat-navy-dark);
-  text-decoration-color: var(--pig-gamboge);
+  color: var(--brand-sky);
+}
+.tray-lid a:focus-visible {
+  outline-color: #ffffff;
 }
 .lid-phone {
   font-size: clamp(1.75rem, 7vw, 2.5rem);
