@@ -11,10 +11,10 @@ layout: default
 {%- assign settings = site.data.settings -%}
 {%- assign contact = site.data.contact -%}
 {%- assign services = site.services | sort: 'order' -%}
-{%- assign pigments = 'gamboge,rose,sap,ultra,sienna' | split: ',' -%}
+{%- assign pastels = 'butter,blush,sage,sky,peach' | split: ',' -%}
 {%- assign tel = settings.phone | remove: '(' | remove: ')' | remove: ' ' | remove: '-' | prepend: '+1' -%}
 <div id="main-content" class="tray-page">
-  {%- comment -%} 1. The promise, the tray of photos, the ruler of life stages {%- endcomment -%}
+  {%- comment -%} 1. The promise and the tray of photos {%- endcomment -%}
   <section class="tray-hero" aria-labelledby="hero-heading">
     <div class="tray-hero-text">
       <h1 id="hero-heading">{{ home.hero_heading }}</h1>
@@ -38,15 +38,6 @@ layout: default
         {%- endif -%}
       {%- endfor -%}
     </div>
-    <nav class="pan-ruler" aria-label="{{ home.audiences_heading }}">
-      <ul>
-        {%- for a in site.data.audiences -%}
-          <li>
-            <a class="pan pig-{{ pigments[forloop.index0] }}" href="#{{ a.name | slugify }}">{{ a.name }}</a>
-          </li>
-        {%- endfor -%}
-      </ul>
-    </nav>
   </section>
 
   {%- comment -%}
@@ -78,15 +69,30 @@ layout: default
     </div>
   </section>
 
-  {%- comment -%} 3. Who we work with: five identical pans {%- endcomment -%}
+  {%- comment -%}
+    3. Who we work with: a strip of five boxes, all the same size whatever the
+    word count (grid-auto-rows: 1fr). Each has a small growth icon in a pastel
+    circle, sprout to full tree, then the stage name and its list.
+  {%- endcomment -%}
   <section class="tray-band" aria-labelledby="audiences-heading">
     <div class="tray-section">
       <h2 id="audiences-heading">{{ home.audiences_heading }}</h2>
-      <ul class="pan-set">
+      <ul class="stage-strip">
         {%- for a in site.data.audiences -%}
-          <li class="pan-card" id="{{ a.name | slugify }}">
-            <h3 class="pan pan-head pig-{{ pigments[forloop.index0] }}">{{ a.name }}</h3>
-            <ul class="pan-list">
+          <li class="stage-card pastel-{{ pastels[forloop.index0] }}" id="{{ a.name | slugify }}">
+            <span class="stage-icon" aria-hidden="true">
+              <svg viewBox="3 2 18 20" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                {%- case forloop.index -%}
+              {%- when 1 -%}<path d="M5 19.5h14M12 19.5v-5"/><path d="M12 14.5c0-2.6-2-4.2-4.6-4.2 0 2.6 2 4.2 4.6 4.2zM12 14.5c0-2.6 2-4.2 4.6-4.2 0 2.6-2 4.2-4.6 4.2z"/>
+              {%- when 2 -%}<path d="M5 19.5h14M12 19.5V7"/><path d="M12 15c0-2.2-1.7-3.6-3.9-3.6 0 2.2 1.7 3.6 3.9 3.6zM12 11c0-2.2 1.7-3.6 3.9-3.6 0 2.2-1.7 3.6-3.9 3.6z"/>
+              {%- when 3 -%}<path d="M5 20h14M12 20v-6.5"/><circle cx="12" cy="9" r="4.5"/>
+              {%- when 4 -%}<path d="M5 20.5h14M12 20.5v-6M12 16.5l-2.4-2.2M12 17.5l2.4-2.2"/><path d="M12 14.5c-3.9 0-6.5-2.2-6.5-5.3S8.1 3.5 12 3.5s6.5 2.6 6.5 5.7-2.6 5.3-6.5 5.3z"/>
+              {%- when 5 -%}<path d="M4 20.5h16M10.5 20.5c1-.7 1.5-2.2 1.5-4.5 0 2.3.5 3.8 1.5 4.5M12 16v-2.8"/><path d="M12 13.2c-4.8 0-8.5-2-8.5-5S7.2 3 12 3s8.5 2.2 8.5 5.2-3.7 5-8.5 5z"/>
+                {%- endcase -%}
+              </svg>
+            </span>
+            <h3>{{ a.name }}</h3>
+            <ul class="stage-list">
               {%- for b in a.bullets -%}
                 <li>{{ b }}</li>
               {%- endfor -%}
@@ -132,7 +138,7 @@ layout: default
           <a class="lid-email" href="mailto:{{ settings.email }}">{{ settings.email }}</a>
         </p>
       </div>
-      <a class="cake cake-gamboge cake-lg" href="{{ '/contact/' | relative_url }}">{{ home.cta_label }}</a>
+      <a class="cake cake-ultra cake-lg" href="{{ '/contact/' | relative_url }}">{{ home.cta_label }}</a>
     </div>
   </section>
 </div>

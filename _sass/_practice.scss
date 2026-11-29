@@ -1,7 +1,7 @@
 /*******************************************************************************
- * Peace Art Therapy: "Paint Tray" world
- * A white enamel paint tray on cool cold-press paper. Five pigments only:
- * ultramarine + gamboge (from the logo), sap green, burnt sienna, rose madder.
+ * Peace Art Therapy: "Paint Tray" world, soft edition
+ * White enamel on cool paper. Logo navy carries type and actions; five soft
+ * pastels (butter, blush, sage, sky, peach) carry the life stages and calm fills.
  * Base tokens live here; the tray components live in _tray.scss.
  ******************************************************************************/
 
@@ -11,22 +11,26 @@
   --pat-well: #dde4ee; // an empty well: pale ultramarine wash
   --pat-navy: #22348f; // ultramarine (logo): headings, links, primary buttons
   --pat-navy-dark: #18266d; // ultramarine, pressed
-  --pat-yellow: #f0bf3a; // gamboge (logo): cakes and marks, never text on paper
+  --pat-yellow: #f3d683; // soft gamboge: small marks only, never text
   --pat-text: #1d2230; // ink
   --pat-muted: #4b5163; // ink, diluted
   --pat-card: #ffffff; // enamel
   --pat-border: #dfe3dd; // the tray's molded rim
   --pat-radius: 22px;
   --pat-shadow: 0 2px 4px rgba(29, 34, 48, 0.05), 0 10px 24px rgba(29, 34, 48, 0.06);
-  --pat-font-head: "Bricolage Grotesque", "Atkinson Hyperlegible", system-ui, sans-serif;
+  --pat-font-head: "Figtree", "Atkinson Hyperlegible", system-ui, sans-serif;
+  --head-weight: 600; // headings are medium-semibold, never heavy
   --pat-font-body: "Atkinson Hyperlegible", system-ui, sans-serif;
 
-  // pigments (deep = text-safe on white; light = cake colour under ink text)
+  // navy for type and actions; soft pastels (navy or ink text on all, >= 8:1)
   --pig-ultra: #22348f;
-  --pig-gamboge: #f0bf3a;
-  --pig-sap: #4a6b35;
-  --pig-sienna: #9a4f2c;
-  --pig-rose: #a84a5a;
+  --pig-gamboge: #f3d683; // soft gamboge mark (kept name for existing rules)
+  --pastel-butter: #f8e9b8;
+  --pastel-blush: #f6d9dc;
+  --pastel-sage: #d8e8d0;
+  --pastel-sky: #d6e5f5;
+  --pastel-peach: #f8dfcc;
+  --pastel-sky-wash: #e4edf8; // the closing band
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
   // al-folio core variables, mapped onto the palette
@@ -59,14 +63,14 @@ h2,
 h3,
 h4 {
   font-family: var(--pat-font-head);
-  font-weight: 700;
+  font-weight: var(--head-weight);
   color: var(--pat-navy);
   line-height: 1.25;
 }
 
 h1 {
   font-size: clamp(2rem, 4.5vw, 3rem);
-  font-weight: 800;
+  font-weight: var(--head-weight);
 }
 h2 {
   font-size: clamp(1.6rem, 3vw, 2.1rem);
@@ -144,7 +148,7 @@ summary:focus-visible {
   background: var(--pig-ultra);
   color: #fff;
   box-shadow:
-    inset 0 -4px 0 rgba(0, 0, 0, 0.28),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.2),
     0 1px 2px rgba(29, 34, 48, 0.08);
 }
 .btn-primary:hover,
@@ -154,12 +158,12 @@ summary:focus-visible {
   text-decoration: none;
   transform: translateY(-2px);
   box-shadow:
-    inset 0 -4px 0 rgba(0, 0, 0, 0.28),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.2),
     0 6px 14px rgba(29, 34, 48, 0.14);
 }
 .btn-primary:active {
-  background: var(--pig-gamboge) !important;
-  color: var(--pat-text) !important;
+  background: var(--pastel-sky) !important;
+  color: var(--pig-ultra) !important;
   transform: translateY(0);
   box-shadow: inset 0 3px 0 rgba(0, 0, 0, 0.25) !important;
 }
@@ -191,7 +195,7 @@ body.fixed-top-nav {
 }
 .site-brand {
   font-family: var(--pat-font-head);
-  font-weight: 800;
+  font-weight: var(--head-weight);
   font-size: 1.35rem;
   color: var(--pat-navy);
   text-decoration: none;
@@ -283,7 +287,7 @@ body > .container[role="main"] {
 }
 .page-header h1 {
   font-size: clamp(2.375rem, 8vw, 3.5rem);
-  font-weight: 800;
+  font-weight: var(--head-weight);
   line-height: 1.05;
   letter-spacing: -0.025em;
   margin: 0;
@@ -397,7 +401,7 @@ body > .container[role="main"] {
 }
 .founder-name {
   font-family: var(--pat-font-head);
-  font-weight: 800;
+  font-weight: var(--head-weight);
   font-size: 1.2rem;
   color: var(--pat-navy);
 }
@@ -548,7 +552,7 @@ body > .container[role="main"] {
 // sent state, replaces the form
 .form-thanks h2 {
   font-size: clamp(1.75rem, 5vw, 2.25rem);
-  font-weight: 800;
+  font-weight: var(--head-weight);
   line-height: 1.1;
   margin-bottom: 0.75rem;
 }
@@ -599,7 +603,7 @@ body > .container[role="main"] {
 }
 .footer-name {
   font-family: var(--pat-font-head);
-  font-weight: 800;
+  font-weight: var(--head-weight);
   font-size: 1.3rem;
   margin: 0;
 }
