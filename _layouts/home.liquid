@@ -100,7 +100,7 @@ layout: default
     </div>
   </section>
 
-  {%- comment -%} 4. Access points: the four ways in, then the next step {%- endcomment -%}
+  {%- comment -%} 4. Access points: the four ways in {%- endcomment -%}
   <section class="tray-section has-wash" aria-labelledby="access-heading">
     <h2 id="access-heading">{{ home.access_points_heading }}</h2>
     <ol class="ways-in">
@@ -119,10 +119,6 @@ layout: default
         </li>
       {%- endfor -%}
     </ol>
-    <p class="tray-actions band-actions">
-      <a class="cake cake-cta cake-lg" href="{{ '/contact/' | relative_url }}">{{ home.cta_label }}</a>
-      <a class="tray-phone" href="tel:{{ tel }}">{{ settings.phone }}</a>
-    </p>
   </section>
 
   {%- comment -%} 5. The close: the tray's lid {%- endcomment -%}
@@ -148,7 +144,7 @@ layout: default
   (function () {
     if (!("IntersectionObserver" in window)) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    var groups = [".tray-section > h2", ".service-row", ".stage-card", ".way", ".band-actions"];
+    var groups = [".tray-section > h2", ".service-row", ".stage-card", ".way"];
     var items = [];
     groups.forEach(function (sel) {
       document.querySelectorAll(".tray-page " + sel).forEach(function (el, i) {
