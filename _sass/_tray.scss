@@ -325,15 +325,6 @@ img.well {
 .hero-actions {
   justify-content: flex-end;
 }
-.tray-phone {
-  font-family: var(--pat-font-head);
-  font-weight: 700;
-  font-size: 1.25rem;
-  color: var(--pig-ultra);
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-}
 .tray-photos {
   display: grid;
   grid-template-columns: 1.25fr 1fr;
@@ -530,9 +521,6 @@ img.well {
   .stage-list li {
     font-size: 1.0625rem;
   }
-}
-.band-actions {
-  margin-top: 2.5rem;
 }
 
 /* ---------- Access points: four ways in, one column ---------- */
