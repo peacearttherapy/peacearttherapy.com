@@ -1,6 +1,6 @@
 /*******************************************************************************
  * Peace Art Therapy: "Paint Tray" components
- * Enamel tray + rimmed wells (photos) + navy cakes (buttons), logo gold for the CTA.
+ * Enamel tray + rimmed wells (photos) + navy cakes (buttons), powder-blue buttons with navy words.
  * Light-blue tints mark the five life stages and calm fills; type is navy + ink.
  * Mobile first. Tokens come from :root in _practice.scss.
  ******************************************************************************/
@@ -60,8 +60,8 @@ a {
 /* ---------- Cakes (buttons): a pressed pan of pigment ---------- */
 
 .cake {
-  --cake: var(--pig-ultra);
-  --cake-ink: #ffffff;
+  --cake: var(--brand-cta);
+  --cake-ink: var(--pig-ultra);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -75,9 +75,7 @@ a {
   font-size: 1.0625rem;
   line-height: 1.2;
   text-decoration: none;
-  box-shadow:
-    inset 0 -4px 0 rgba(29, 34, 48, 0.16),
-    0 1px 2px rgba(29, 34, 48, 0.08);
+  box-shadow: 0 1px 2px rgba(19, 36, 65, 0.1);
   transition:
     transform 220ms var(--ease-out),
     box-shadow 220ms var(--ease-out),
@@ -89,45 +87,20 @@ a {
   color: var(--cake-ink);
   text-decoration: none;
   transform: translateY(-2px);
-  box-shadow:
-    inset 0 -4px 0 rgba(29, 34, 48, 0.16),
-    0 6px 14px rgba(29, 34, 48, 0.14);
+  box-shadow: 0 6px 14px rgba(19, 36, 65, 0.16);
 }
-// pressed: the cake inverts
+// pressed: the cake inverts to navy with powder-blue words
 .cake:active {
-  background: var(--pat-text);
-  color: var(--cake);
+  background: var(--pig-ultra);
+  color: var(--brand-cta);
   transform: translateY(0);
-  box-shadow: inset 0 3px 0 rgba(0, 0, 0, 0.25);
+  box-shadow: none;
 }
-.cake-ultra {
-  --cake: var(--pig-ultra);
-  --cake-ink: #ffffff;
-  box-shadow:
-    inset 0 -3px 0 rgba(0, 0, 0, 0.2),
-    0 1px 2px rgba(29, 34, 48, 0.08);
-}
-.cake-ultra:active {
-  background: var(--brand-blue);
-  color: #ffffff;
-}
-// the call to action: logo gold with a navy edge (Start Now only)
+// all buttons share one look: powder blue, navy words, no outline
+.cake-ultra,
 .cake-cta {
   --cake: var(--brand-cta);
   --cake-ink: var(--pig-ultra);
-  box-shadow:
-    inset 0 0 0 2px var(--pig-ultra),
-    0 1px 2px rgba(19, 36, 65, 0.1);
-}
-.cake-cta:hover,
-.cake-cta:focus-visible {
-  box-shadow:
-    inset 0 0 0 2px var(--pig-ultra),
-    0 6px 14px rgba(19, 36, 65, 0.16);
-}
-.cake-cta:active {
-  background: var(--pig-ultra);
-  color: var(--brand-cta);
 }
 .cake-lg {
   min-height: 56px;
@@ -234,6 +207,9 @@ body.fixed-top-nav {
 .tray-section {
   padding: 3.5rem 0;
 }
+.tray-hero + .tray-section {
+  padding-top: 1rem;
+}
 .tray-section > h2,
 .tray-lid h2 {
   font-size: clamp(2rem, 6vw, 2.75rem);
@@ -252,6 +228,10 @@ body.fixed-top-nav {
 @media (min-width: 768px) {
   .tray-section {
     padding: 5.5rem 0;
+  }
+  // Services follows the hero's own bottom space, so it needs less on top
+  .tray-hero + .tray-section {
+    padding-top: 2rem;
   }
   .tray-section > h2 {
     margin-bottom: 3rem;
@@ -324,15 +304,15 @@ img.well {
 
 .tray-hero {
   display: grid;
-  gap: 1.75rem;
+  gap: 1.5rem;
   padding: 2rem 0 3rem;
 }
 .tray-hero h1 {
-  font-size: clamp(2.5rem, 10vw, 4.5rem);
+  font-size: clamp(2.5rem, 8vw, 4.75rem);
   font-weight: var(--head-weight);
   line-height: 1.05;
   letter-spacing: -0.02em;
-  margin: 0 0 1.5rem;
+  margin: 0;
 }
 .tray-actions {
   display: flex;
@@ -340,6 +320,10 @@ img.well {
   align-items: center;
   gap: 0.75rem 1.5rem;
   margin: 0;
+}
+// Start Now sits under the photos, on the right
+.hero-actions {
+  justify-content: flex-end;
 }
 .tray-phone {
   font-family: var(--pat-font-head);
@@ -363,24 +347,28 @@ img.well {
   grid-row: span 2;
 }
 
+// from tablet width the three photos sit side by side across the full width
+@media (min-width: 768px) {
+  .tray-photos {
+    grid-template-columns: 1.4fr 1fr 1fr;
+    grid-template-rows: 18rem;
+  }
+  .tray-photos .well-1 {
+    grid-row: auto;
+  }
+}
 @media (min-width: 900px) {
   .tray-hero {
-    grid-template-columns: 1.3fr 1fr;
-    grid-template-areas: "text photos";
-    column-gap: 3rem;
-    row-gap: 2.5rem;
-    align-items: center;
-    padding: 4rem 0 4.5rem;
+    gap: 2rem;
+    padding: 4rem 0 2.5rem;
   }
-  .tray-hero-text {
-    grid-area: text;
+  // desktop: the headline sits on one line, sized to the page width
+  .tray-hero h1 {
+    font-size: min(3.9rem, 5.4vw);
+    white-space: nowrap;
   }
   .tray-photos {
-    grid-area: photos;
-    grid-template-rows: 13rem 11rem;
-  }
-  .tray-hero h1 {
-    margin-bottom: 2rem;
+    grid-template-rows: 22rem;
   }
 }
 
@@ -459,9 +447,8 @@ img.well {
 /* ---------- Who we work with: a strip of equal boxes ---------- */
 
 .tray-band {
+  position: relative;
   background: var(--pat-card);
-  border-top: 2px solid var(--pat-border);
-  border-bottom: 2px solid var(--pat-border);
 }
 // every box the same width AND height, whatever its word count
 .stage-strip {
@@ -618,6 +605,7 @@ img.well {
 /* ---------- The close: the tray's lid ---------- */
 
 .tray-lid {
+  position: relative;
   background: var(--pig-ultra);
   color: #ffffff;
 }
@@ -786,5 +774,141 @@ img.well {
   .cake:hover,
   .cake:focus-visible {
     transform: none;
+  }
+}
+
+/* ---------- Painted edges: bands meet the page with a soft brushed edge ---------- */
+// Each edge is two strokes: a powder-blue wash peeking out from behind the band's own colour.
+
+$edge-white: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 48' preserveAspectRatio='none'%3E%3Cpath fill='%23c3dcea' d='M0 48V20C110 9 190 24 320 15S560 3 705 12s245 15 380 2 240-9 355 5V48z'/%3E%3Cpath fill='%23ffffff' d='M0 48V31c140-9 265 6 400-3s250-12 385-3 245 14 380 3 210-9 275-2V48z'/%3E%3C/svg%3E";
+$edge-navy: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 48' preserveAspectRatio='none'%3E%3Cpath fill='%2387bbd7' d='M0 48V17c120-10 230 7 365-1s240-14 390-4 240 16 375 4 225-11 310-2V48z'/%3E%3Cpath fill='%23132441' d='M0 48V29c130-7 250 6 395-2s255-13 400-3 235 13 370 2 215-8 275-1V48z'/%3E%3C/svg%3E";
+
+.tray-band::before,
+.tray-band::after,
+.tray-lid::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 48px;
+  background: url($edge-white) no-repeat center / 100% 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+.tray-band::before {
+  top: -47px;
+}
+// the bottom edge is the same brush, turned over
+.tray-band::after {
+  bottom: -47px;
+  transform: scale(-1, -1);
+}
+.tray-lid::before {
+  top: -47px;
+  background-image: url($edge-navy);
+}
+
+/* ---------- Watercolour washes: faint powder-blue paint soaking into the paper ---------- */
+
+
+// A painted watercolour wash (assets/img/watercolor-wash.webp, transparent) sits
+// behind the photo row, again faintly by the headline, and behind Access Points.
+$wash-img: "/assets/img/watercolor-wash.webp";
+.tray-hero {
+  position: relative;
+  isolation: isolate;
+}
+.tray-hero::before,
+.tray-hero::after,
+.tray-section.has-wash::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  background: url($wash-img) no-repeat center / contain;
+}
+// behind the end of the headline, running down to the photos
+.tray-hero::before {
+  right: -14%;
+  top: -2%;
+  width: 58%;
+  aspect-ratio: 8 / 5;
+  opacity: 0.7;
+}
+// a second, paler wash peeking out under the photos on the left
+.tray-hero::after {
+  left: -14%;
+  bottom: -14%;
+  width: 46%;
+  aspect-ratio: 8 / 5;
+  transform: rotate(180deg);
+  opacity: 0.5;
+}
+.tray-section.has-wash {
+  position: relative;
+  isolation: isolate;
+}
+// behind the Access Points heading, off to the right
+.tray-section.has-wash::before {
+  right: -20%;
+  top: 2%;
+  width: 62%;
+  aspect-ratio: 8 / 5;
+  transform: scaleX(-1);
+  opacity: 0.6;
+}
+
+// phones: larger washes, mostly off the edge, so they read as paint not stamps
+@media (max-width: 767px) {
+  .tray-hero::before {
+    right: -45%;
+    top: 4%;
+    width: 100%;
+  }
+  .tray-hero::after {
+    left: -50%;
+    bottom: -8%;
+    width: 100%;
+  }
+  .tray-section.has-wash::before {
+    right: -50%;
+    width: 110%;
+  }
+}
+
+/* ---------- Scroll reveal (the homepage script adds .js-reveal only when motion is welcome) ---------- */
+
+.js-reveal .reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 700ms var(--ease-out),
+    transform 800ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+.js-reveal .reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+// the life-stage trees grow from the ground up, one after another
+.js-reveal .stage-card .stage-icon svg {
+  transform: scale(0.25);
+  transform-origin: 50% 92%;
+  opacity: 0;
+  transition:
+    transform 1100ms var(--ease-out),
+    opacity 500ms var(--ease-out);
+  transition-delay: calc(250ms + var(--i, 0) * 160ms);
+}
+.js-reveal .stage-card.is-in .stage-icon svg {
+  transform: none;
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .js-reveal .reveal,
+  .js-reveal .stage-card .stage-icon svg {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }

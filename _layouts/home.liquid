@@ -3,7 +3,7 @@ layout: default
 ---
 {%- comment -%}
   Homepage, "Paint Tray" world. All text comes from _data (approved copy).
-  Navy carries type and buttons; logo gold is the call to action (Start Now) only; light-blue tints mark the life stages.
+  Navy carries type; buttons are powder blue with navy words; light-blue tints mark the life stages.
   Photos: set `image`/`image_alt` in _services/*.md and `hero_photos` in
   _data/home.yml; until then each well shows a labelled placeholder.
 {%- endcomment -%}
@@ -16,13 +16,7 @@ layout: default
 <div id="main-content" class="tray-page">
   {%- comment -%} 1. The promise and the tray of photos {%- endcomment -%}
   <section class="tray-hero" aria-labelledby="hero-heading">
-    <div class="tray-hero-text">
-      <h1 id="hero-heading">{{ home.hero_heading }}</h1>
-      <p class="tray-actions">
-        <a class="cake cake-cta cake-lg" href="{{ '/contact/' | relative_url }}">{{ home.cta_label }}</a>
-        <a class="tray-phone" href="tel:{{ tel }}">{{ settings.phone }}</a>
-      </p>
-    </div>
+    <h1 id="hero-heading">{{ home.hero_heading }}</h1>
     <div class="tray tray-photos">
       {%- for i in (0..2) -%}
         {%- assign photo = home.hero_photos[i] -%}
@@ -38,6 +32,9 @@ layout: default
         {%- endif -%}
       {%- endfor -%}
     </div>
+    <p class="tray-actions hero-actions">
+      <a class="cake cake-cta cake-lg" href="{{ '/contact/' | relative_url }}">{{ home.cta_label }}</a>
+    </p>
   </section>
 
   {%- comment -%}
@@ -104,7 +101,7 @@ layout: default
   </section>
 
   {%- comment -%} 4. Access points: the four ways in, then the next step {%- endcomment -%}
-  <section class="tray-section" aria-labelledby="access-heading">
+  <section class="tray-section has-wash" aria-labelledby="access-heading">
     <h2 id="access-heading">{{ home.access_points_heading }}</h2>
     <ol class="ways-in">
       {%- for item in site.data.access_points -%}
@@ -142,3 +139,39 @@ layout: default
     </div>
   </section>
 </div>
+{%- comment -%}
+  Scroll touches: sections fade up as they arrive and the growth icons grow.
+  Only runs when the visitor hasn't asked for reduced motion; without this
+  script everything is simply visible.
+{%- endcomment -%}
+<script>
+  (function () {
+    if (!("IntersectionObserver" in window)) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var groups = [".tray-section > h2", ".service-row", ".stage-card", ".way", ".band-actions"];
+    var items = [];
+    groups.forEach(function (sel) {
+      document.querySelectorAll(".tray-page " + sel).forEach(function (el, i) {
+        var n = Array.prototype.indexOf.call(el.parentNode.children, el);
+        el.style.setProperty("--i", el.matches("h2") ? 0 : Math.min(n, 5));
+        el.classList.add("reveal");
+        items.push(el);
+      });
+    });
+    document.documentElement.classList.add("js-reveal");
+    var io = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) {
+            e.target.classList.add("is-in");
+            io.unobserve(e.target);
+          }
+        });
+      },
+      { rootMargin: "0px 0px -5% 0px", threshold: 0.05 }
+    );
+    items.forEach(function (el) {
+      io.observe(el);
+    });
+  })();
+</script>
