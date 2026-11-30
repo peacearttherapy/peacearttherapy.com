@@ -1,8 +1,8 @@
 /*******************************************************************************
  * Peace Art Therapy: "Paint Tray" world, brand palette (owner, 2026-11-29)
- * Primary navy #132441 carries type, buttons and the closing band; gold #F0CC40 (from the logo)
- * is the call to action only (Start Now, Send); blue #3451A3 for links; light
- * blue #87BBD7 and its tints for marks, number circles and the life stages.
+ * Primary navy #132441 carries type and the closing band; every button is powder
+ * blue #87BBD7 with navy words and no outline (no yellow); blue #3451A3 for links;
+ * the powder-blue tints mark number circles and the life stages.
  * Base tokens live here; the tray components live in _tray.scss.
  ******************************************************************************/
 
@@ -26,7 +26,7 @@
   // brand palette
   --pig-ultra: #132441; // primary navy: headings, buttons, closing band (15:1 on white)
   --pig-gamboge: #87bbd7; // light blue mark (name kept for existing rules)
-  --brand-cta: #f0cc40; // logo gold: Start Now and Send only, navy text (10:1)
+  --brand-cta: #87bbd7; // powder blue: every button, navy words (7.5:1), no outline
   --brand-blue: #3451a3; // secondary blue
   --brand-sky: #87bbd7; // secondary light blue (navy text 7.5:1)
   // light-blue tints, palest to fullest: the life stages deepen as they grow
@@ -148,48 +148,25 @@ summary:focus-visible {
   padding: 0.7rem 1.6rem 0.85rem;
   border-radius: 18px;
 }
-.btn-primary {
-  background: var(--pig-ultra);
-  color: #fff;
-  box-shadow:
-    inset 0 -3px 0 rgba(0, 0, 0, 0.2),
-    0 1px 2px rgba(29, 34, 48, 0.08);
+// all buttons: powder blue with navy words, no outline
+.btn-primary,
+.btn-primary:hover,
+.btn-primary:focus-visible {
+  background: var(--brand-cta);
+  color: var(--pig-ultra);
+  text-decoration: none;
+  box-shadow: 0 1px 2px rgba(19, 36, 65, 0.1);
 }
 .btn-primary:hover,
 .btn-primary:focus-visible {
-  background: var(--pig-ultra);
-  color: #fff;
-  text-decoration: none;
   transform: translateY(-2px);
-  box-shadow:
-    inset 0 -3px 0 rgba(0, 0, 0, 0.2),
-    0 6px 14px rgba(29, 34, 48, 0.14);
+  box-shadow: 0 6px 14px rgba(19, 36, 65, 0.16);
 }
 .btn-primary:active {
-  background: var(--brand-blue) !important;
-  color: #fff !important;
-  transform: translateY(0);
-  box-shadow: inset 0 3px 0 rgba(0, 0, 0, 0.25) !important;
-}
-// the call to action (Send): logo gold with a navy edge so it holds on light paper
-.btn-cta,
-.btn-cta:hover,
-.btn-cta:focus-visible {
-  background: var(--brand-cta);
-  color: var(--pig-ultra);
-  box-shadow:
-    inset 0 0 0 2px var(--pig-ultra),
-    0 1px 2px rgba(19, 36, 65, 0.1);
-}
-.btn-cta:hover,
-.btn-cta:focus-visible {
-  box-shadow:
-    inset 0 0 0 2px var(--pig-ultra),
-    0 6px 14px rgba(19, 36, 65, 0.16);
-}
-.btn-cta:active {
   background: var(--pig-ultra) !important;
   color: var(--brand-cta) !important;
+  transform: translateY(0);
+  box-shadow: none !important;
 }
 .btn-primary:disabled {
   opacity: 0.55;
