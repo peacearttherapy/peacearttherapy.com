@@ -12,6 +12,6 @@ cta_label: Learn More
 cta_link: /contact/
 image: /assets/img/uploads/service-open-studio-hexagon-painting.webp
 image_alt: A painting of hexagon shapes, each filled with a different watercolor and crayon pattern in blue, gold, red and purple
-home_image: /assets/img/uploads/home-service-open-studio-house-drawing.webp
-home_image_alt: A child's marker drawing of a brown house with a red door, smiling people, flowers, a bumblebee and clouds
+home_image: /assets/img/uploads/home-service-open-studio-pastel-drawing.webp
+home_image_alt: A hand adds detail to a pastel drawing of branching aqua and peach lines spreading from a rust-striped shape
 ---
