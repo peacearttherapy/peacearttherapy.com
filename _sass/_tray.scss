@@ -374,7 +374,7 @@ img.well {
   gap: 1.25rem;
 }
 .service-row:not(.service-row--text) {
-  margin-block: 1.75rem;
+  margin-block: 0.75rem;
 }
 // a service without a photo yet: text on enamel, no empty well
 .service-row--text {
@@ -383,8 +383,9 @@ img.well {
   padding: 1.5rem 1.5rem 1.25rem;
   box-shadow: inset 0 0 0 2px var(--pat-border);
 }
+// kept short so the four services don't make a long scroll
 .service-well {
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 2 / 1;
   height: auto;
 }
 .service-text h3 {
@@ -420,12 +421,15 @@ img.well {
   }
   .service-row:not(.service-row--text) {
     grid-column: 1 / -1;
-    grid-template-columns: 1fr 1fr;
-    gap: 3.5rem;
+    grid-template-columns: 2fr 3fr;
+    gap: 3rem;
     align-items: center;
   }
   .service-well {
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 3 / 2;
+  }
+  .service-row:not(.service-row--text):nth-child(even) {
+    grid-template-columns: 3fr 2fr;
   }
   .service-row:not(.service-row--text):nth-child(even) .service-tray {
     order: 2;

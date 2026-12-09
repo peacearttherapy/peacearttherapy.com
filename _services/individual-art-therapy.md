@@ -14,6 +14,8 @@ bullets:
   - Reduce Stress
 cta_label: Schedule a Phone Consultation
 cta_link: /contact/
-image: ""
-image_alt: ""
+image: /assets/img/uploads/service-individual-fabric-weaving.webp
+image_alt: A close-up of a weaving made from strips of patterned fabric and orange yarn
+home_image: /assets/img/uploads/home-service-individual-plant-collage.webp
+home_image_alt: A collage of vintage plant illustrations and gardening text over rainbow watercolor stripes
 ---

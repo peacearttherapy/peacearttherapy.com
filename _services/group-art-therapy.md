@@ -13,6 +13,8 @@ bullets:
   - Reflective conversation
 cta_label: Tell Us What You Need
 cta_link: /contact/
-image: ""
-image_alt: ""
+image: /assets/img/uploads/service-group-glass-stones.webp
+image_alt: Four hands hold up painted glass stones lettered with hopeful words, including "Still I stand" and "Storms pass"
+home_image: /assets/img/uploads/home-service-group-dot-paintings.webp
+home_image_alt: A wall of children's dot and finger paintings mounted on colorful quilted squares
 ---

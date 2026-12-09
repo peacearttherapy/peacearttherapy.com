@@ -10,6 +10,8 @@ bullets:
   - Inclusive opportunity to develop interpersonal skills
 cta_label: Give Us a Call
 cta_link: /contact/
-image: ""
-image_alt: ""
+image: /assets/img/uploads/service-outreach-portrait-drawings.webp
+image_alt: A wall of Mona Lisa coloring pages, each one reimagined with different hair, clothing and backgrounds
+home_image: /assets/img/uploads/home-service-outreach-marker-panels.webp
+home_image_alt: Four bright marker drawings of swirls and patterns framed by black tape, with a rack of markers nearby
 ---
