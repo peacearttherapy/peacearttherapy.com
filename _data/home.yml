@@ -8,9 +8,9 @@ access_points_heading: Access Points for Art Therapy
 # Hero photo tray (three wells). Add a session photo path and a description
 # for each; a blank `src` shows a labelled placeholder.
 hero_photos:
-  - src: ""
-    alt: ""
-  - src: ""
-    alt: ""
-  - src: ""
-    alt: ""
+  - src: /assets/img/uploads/hero-1-stained-glass-group.webp
+    alt: An art therapist points to a tile design while a small group gathers around in a studio hung with colorful stained-glass and fabric artwork
+  - src: /assets/img/uploads/hero-2-drawing-together.webp
+    alt: A smiling art therapist sits at a table with a child as they draw colorful scribbles together on a large sheet of paper
+  - src: /assets/img/uploads/hero-3-group-session.webp
+    alt: An art therapist holds up a colorful swirl painting at the end of a long table while two women draw with markers during a group session

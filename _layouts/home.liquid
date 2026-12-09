@@ -4,8 +4,9 @@ layout: default
 {%- comment -%}
   Homepage, "Paint Tray" world. All text comes from _data (approved copy).
   Navy carries type; buttons are powder blue with navy words; light-blue tints mark the life stages.
-  Photos: set `image`/`image_alt` in _services/*.md and `hero_photos` in
-  _data/home.yml; until then each well shows a labelled placeholder.
+  Photos: set `home_image`/`home_image_alt` in _services/*.md (homepage only;
+  `image` is the Services page photo) and `hero_photos` in _data/home.yml;
+  until then each hero well shows a labelled placeholder.
 {%- endcomment -%}
 {%- assign home = site.data.home -%}
 {%- assign settings = site.data.settings -%}
@@ -47,11 +48,11 @@ layout: default
     <div class="service-rows">
       {%- for s in services -%}
         {%- assign has_photo = false -%}
-        {%- if s.image and s.image != '' -%}{%- assign has_photo = true -%}{%- endif -%}
+        {%- if s.home_image and s.home_image != '' -%}{%- assign has_photo = true -%}{%- endif -%}
         <article class="service-row{% unless has_photo %} service-row--text{% endunless %}" aria-labelledby="svc-{{ s.slug }}">
           {%- if has_photo -%}
             <div class="tray service-tray">
-              <img class="well service-well" src="{{ s.image | relative_url }}" alt="{{ s.image_alt | default: s.title }}" loading="lazy">
+              <img class="well service-well" src="{{ s.home_image | relative_url }}" alt="{{ s.home_image_alt | default: s.title }}" loading="lazy">
             </div>
           {%- endif -%}
           <div class="service-text">
