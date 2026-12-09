@@ -1,4 +1,9 @@
 heading: Get in touch with us!
+# The Contact page's own heading (the homepage closing section uses `heading` above).
+page_heading: Get in touch with Peace Art Therapy
+# Photo above the email address on the Contact page.
+photo: /assets/img/uploads/contact-therapist-drawing.webp
+photo_alt: A smiling art therapist draws colorful loops with a yellow crayon at a table
 # Shown above the form. Not from the copy document (PLAN.md section 6); confirm wording with the owner.
 privacy_note: Please don't include personal health details in this form. We'll follow up to talk about your needs.
 name_group_label: Name
