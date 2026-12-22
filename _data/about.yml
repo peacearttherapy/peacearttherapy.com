@@ -10,6 +10,11 @@ values:
   - Creating a space where people feel safe
   - Using art as a tool for change
   - Connecting with imagination and creativity
+# Values shown in the footer on every page (separate from the About page list)
+footer_values:
+  - Empower people
+  - Create access to creativity
+  - Art is a tool for change
 # Founder (shown on the About page)
 founder_name_line: Felice Salmon, MA, ATR, LPATA (she/her)
 founder_title: Founder and Director

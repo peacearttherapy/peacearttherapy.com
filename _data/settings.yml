@@ -3,7 +3,7 @@ practice_name: Peace Art Therapy
 email: felice@peacearttherapy.com
 phone: (859) 363-5741
 # Shown in the footer above the email and phone. Leave blank to hide.
-service_area: Based in Lexington, KY – Serving Central Kentucky
+service_area: Based in Lexington, KY - Serving Central Kentucky
 # Leave blank to hide the Book button.
 booking_url: ""
 # Contact form endpoint (Formspree/Basin). Leave blank until the form service is set up.
