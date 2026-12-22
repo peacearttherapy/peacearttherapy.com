@@ -1,6 +1,6 @@
 {%- comment -%}
-  Local override of al_folio_core's footer: the practice values line, contact
-  details from _data/settings.yml and the main navigation, on every page.
+  Local override of al_folio_core's footer: the practice values line, service area,
+  contact details from _data/settings.yml and the main navigation, on every page.
 {%- endcomment -%}
 {%- assign settings = site.data.settings -%}
 {%- assign about = site.data.about -%}
@@ -28,6 +28,9 @@
       </ul>
     {%- endif -%}
     <div class="footer-side">
+      {%- if settings.service_area and settings.service_area != '' -%}
+        <p class="footer-area">{{ settings.service_area }}</p>
+      {%- endif -%}
       <ul class="footer-contact">
         <li>
           Email: <a href="mailto:{{ settings.email }}">{{ settings.email }}</a>

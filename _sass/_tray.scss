@@ -745,6 +745,10 @@ img.well {
   display: grid;
   gap: 1.25rem;
 }
+.footer-area {
+  margin: 0;
+  font-weight: 600;
+}
 .footer-legal {
   border-top: 2px solid var(--pat-border);
   color: var(--pat-muted);
